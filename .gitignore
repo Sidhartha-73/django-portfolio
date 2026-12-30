@@ -7,3 +7,5 @@ db.sqlite3
 static files/
 media/
 .DS_Store
+.static-build/
+/archive/*.pdf

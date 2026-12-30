@@ -1,0 +1,24 @@
+# A single persistent instance for SQLite, contact messages and image uploads.
+services:
+  - type: web
+    name: django-portfolio
+    runtime: python
+    plan: starter
+    buildCommand: ./build.sh
+    startCommand: ./start.sh
+    autoDeployTrigger: "off"
+    disk:
+      name: portfolio-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_TRUST_PROXY
+        value: "true"
+      - key: DJANGO_DATA_DIR
+        value: /var/data
+      - key: BIND_ADDRESS
+        value: 0.0.0.0

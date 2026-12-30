@@ -1,0 +1,23 @@
+<svg aria-hidden="true" viewBox="0 0 32 32" stroke="none">
+    {% if key == "python" %}
+        <path fill="#3776ab" d="M16 1Q8 1 8 5v4h8v1H5Q1 10 1 16t4 6h2v-3q0-4 5-4h8q4 0 4-4V5q0-4-8-4M12 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3" fill-rule="evenodd"/>
+        <path fill="#ffca30" d="M16 31q8 0 8-4v-4h-8v-1h11q4 0 4-6t-4-6h-2v3q0 4-5 4h-8q-4 0-4 4v6q0 4 8 4m4-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3" fill-rule="evenodd"/>
+    {% elif key == "django" %}
+        <rect width="32" height="32" rx="6" fill="#0c5136"/>
+        <path fill="white" fill-rule="evenodd" d="M13 5h4v18c-9 2-12-1-12-6s3-7 8-7ZM13 14q-4 0-4 3t4 3ZM20 5h4v4h-4ZM20 11h4v10q0 5-5 7l-3-3q4-1 4-5Z"/>
+    {% elif key == "html5" or key == "css3" %}
+        <path fill="{% if key == 'html5' %}#e34f26{% else %}#206fc5{% endif %}" d="M2 1h28l-2.5 26.5L16 31 4.5 27.5Z"/>
+        <path stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="miter" d="{% if key == 'html5' %}M24 8H9l.7 7h12.8l-.7 7-5.8 1.7-5.8-1.7-.3-3{% else %}M8 8h15l-1.3 14-5.7 1.7-5.7-1.7-.4-3M10 15h12{% endif %}"/>
+    {% elif key == "javascript" %}
+        <rect width="32" height="32" rx="3" fill="#f7d535"/>
+        <text x="6" y="27" font-size="17" font-weight="bold" fill="#222">JS</text>
+    {% else %}
+        <g fill="none" stroke="var(--accent)" stroke-width="2.5">
+            {% if key == "sqlite" %}
+            <ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18a11 4 0 0 0 22 0V7M5 16a11 4 0 0 0 22 0"/>
+            {% else %}
+            <use href="#code"/>
+            {% endif %}
+        </g>
+    {% endif %}
+</svg>

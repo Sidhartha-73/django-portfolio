@@ -1,29 +1,19 @@
-
 from django import forms
 from .models import ContactMessage
 
 
 class ContactForm(forms.ModelForm):
+    message = forms.CharField(
+        max_length=5000,
+        widget=forms.Textarea(attrs={"placeholder": "Write your message", "rows": 5}),
+    )
+
     class Meta:
         model = ContactMessage
         fields = ["name", "email", "subject", "message"]
 
         widgets = {
-            "name": forms.TextInput(attrs={
-                "placeholder": "Your full name",
-                "class": "form-input",
-            }),
-            "email": forms.EmailInput(attrs={
-                "placeholder": "Your email address",
-                "class": "form-input",
-            }),
-            "subject": forms.TextInput(attrs={
-                "placeholder": "Message subject",
-                "class": "form-input",
-            }),
-            "message": forms.Textarea(attrs={
-                "placeholder": "Write your message...",
-                "class": "form-input",
-                "rows": 5,
-            }),
+            "name": forms.TextInput(attrs={"autocomplete": "name", "placeholder": "Your name"}),
+            "email": forms.EmailInput(attrs={"autocomplete": "email", "placeholder": "you@example.com"}),
+            "subject": forms.TextInput(attrs={"placeholder": "What is this about?"}),
         }
