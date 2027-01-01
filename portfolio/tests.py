@@ -1,11 +1,13 @@
 import re
 from datetime import timedelta
 from io import BytesIO
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core import mail
+from django.core.management import call_command, CommandError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
@@ -271,3 +273,26 @@ class ProfileAdminTests(TestCase):
     def test_admin_cannot_add_a_second_profile(self):
         response = self.client.get(reverse("admin:portfolio_profile_add"))
         self.assertEqual(response.status_code, 403)
+
+
+class PagesExportTests(TestCase):
+    def test_pages_export_contains_only_public_assets(self):
+        ContactMessage.objects.create(
+            name="Visitor", email="private@example.org", subject="Private", message="Personal note"
+        )
+        with TemporaryDirectory() as directory:
+            call_command("export_pages", directory)
+            root = Path(directory)
+            files = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
+            self.assertEqual(files, {
+                ".nojekyll", "index.html", "static/portfolio/style.css",
+                "static/portfolio/site.js", "static/portfolio/images/profile.jpg",
+            })
+            html = (root / "index.html").read_text(encoding="utf-8")
+            self.assertIn('src="static/portfolio/site.js"', html)
+            self.assertIn('href="static/portfolio/style.css"', html)
+            self.assertIn("Open email app", html)
+            for private in ("private@example.org", "csrfmiddlewaretoken", ".pdf", 'method="post"'):
+                self.assertNotIn(private, html)
+            with self.assertRaises(CommandError):
+                call_command("export_pages", directory)

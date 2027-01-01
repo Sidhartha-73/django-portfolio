@@ -21,17 +21,17 @@ def home(request):
         messages.success(request, "Thank you! Your message has been sent successfully.")
         return redirect(reverse("home", fragment="contact"))
 
-    return render(
-        request,
-        "portfolio/index.html",
-        {
-            "profile": Profile.objects.first() or Profile(),
-            "resume_entries": ResumeEntry.objects.all(),
-            "skills": Skill.objects.all(),
-            "projects": Project.objects.order_by("-created_at", "-pk"),
-            "contact_form": form,
-        },
-    )
+    return render(request, "portfolio/index.html", portfolio_context(form))
+
+
+def portfolio_context(form):
+    return {
+        "profile": Profile.objects.first() or Profile(),
+        "resume_entries": ResumeEntry.objects.all(),
+        "skills": Skill.objects.all(),
+        "projects": Project.objects.order_by("-created_at", "-pk"),
+        "contact_form": form,
+    }
 
 
 @require_safe

@@ -47,19 +47,20 @@ Set the following environment variables on the application server and restart th
 
 The server saves each submission before trying to send a notification. The visitor's email is the reply address. If delivery fails, review the message in admin and select **Send missing owner notifications** to retry. The action skips rows already marked as sent. A timestamp means the relay accepted the email and does not guarantee inbox delivery.
 
-## Deploy on Render
+## Free hosting on GitHub Pages
 
-The included `render.yaml` uses a paid Starter web service and a 1 GB persistent disk. Review the price in Render before creating resources. No external database is needed for this single-instance configuration.
+The [public site](https://sidhartha-73.github.io/django-portfolio/) uses the root of the `gh-pages` branch. It serves static HTML, CSS, JavaScript and images. The contact form opens a draft in the visitor's email app. The visitor must send it. Django admin, the message inbox and SMTP notifications are available only with the Python application.
 
-1. In the [Render dashboard](https://dashboard.render.com/), choose **New → Blueprint** and connect the GitHub repository.
-2. Choose the branch containing `render.yaml` (the prepared release is `portfolio-release`). Review the service and disk settings before applying the Blueprint.
-3. Render generates the secret key and supplies the public hostname. The app starts with SQLite and uploads under `/var/data`. Use the service URL shown by Render.
-4. In the service shell, run `python manage.py createsuperuser` once. Sign in at `/admin/`, verify your public profile and add your own résumé entries. Keep regular backups of the disk.
-5. Check the homepage, contact form and admin inbox. Automatic deployments are disabled. Use Manual Deploy to publish later revisions.
+To refresh the site, edit the content locally, then export from the project directory with development settings. Use a new empty folder.
 
-Local data, private files and SMTP credentials are excluded from the release. Set the optional mail environment variables in Render if you want notifications.
+```sh
+python manage.py export_pages ../pages-output
+python -m http.server 9000 --directory ../pages-output
+```
 
-## Production settings
+Review the output and publish just those files at the root of `gh-pages`, including `.nojekyll`. Remove any outdated assets from that branch. The exporter excludes contact submissions, account data and unused uploads. Changes to the Django database do not automatically update the published site.
+
+## Optional Django server settings
 
 Set these variables for both the build and the running application. Store secrets in your hosting provider's secret manager.
 

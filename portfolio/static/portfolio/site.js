@@ -65,3 +65,18 @@ window.addEventListener("load", () => {
         });
     }
 });
+
+// A static host cannot handle a POST. Prepare a draft in the visitor's mail app.
+const composer = document.querySelector("form[data-compose]");
+if (composer) {
+    composer.addEventListener("submit", event => {
+        event.preventDefault();
+        const data = new FormData(composer);
+        const subject = encodeURIComponent(data.get("subject"));
+        const body = encodeURIComponent(
+            data.get("message") + "\n\n" + data.get("name") + "\n" + data.get("email")
+        );
+        window.location.href = "mailto:" + composer.dataset.compose + "?subject=" + subject + "&body=" + body;
+    });
+    composer.hidden = false;
+}

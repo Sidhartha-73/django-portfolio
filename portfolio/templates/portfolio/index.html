@@ -159,12 +159,16 @@
                     <p>Have a project in mind or a question about my work?</p>
                     <a href="mailto:{{ profile.email }}">{{ profile.email }} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
                 </div>
+                {% if static_site %}
+                <form data-compose="{{ profile.email }}" hidden>
+                {% else %}
                 <form method="post" action="{% url 'home' %}#contact">
                     {% csrf_token %}
                     {% for message in messages %}
                     <p role="status" tabindex="-1">{{ message }}</p>
                     {% endfor %}
                     {{ contact_form.non_field_errors }}
+                {% endif %}
                     {% for field in contact_form %}
                     <div>
                         {{ field.label_tag }}
@@ -172,7 +176,7 @@
                         {{ field.errors }}
                     </div>
                     {% endfor %}
-                    <button class="button">Send message <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                    <button class="button">{% if static_site %}Open email app{% else %}Send message{% endif %} <svg aria-hidden="true"><use href="#arrow"/></svg></button>
                 </form>
             </div>
         </section>
