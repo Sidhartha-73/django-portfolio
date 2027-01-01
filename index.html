@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Robert Stark | Python &amp; Django Developer</title>
+    <meta name="description" content="I build websites and web applications with Python and Django, from database design to responsive interfaces.">
+    <script>
+        try {
+            const theme = localStorage.getItem("portfolio-theme");
+            if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="static/portfolio/style.css">
+    <script defer src="static/portfolio/site.js"></script>
+</head>
+<body id="home">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="code" viewBox="0 0 32 24">
+        <path stroke-width="3" d="M9 5 2 12l7 7M23 5l7 7-7 7M19 2l-6 20"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+        <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2M5 9h3v10H5Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6M10 9h3v1.4c2-3 7-2 7 2.8V19h-3v-5.3c0-3-4-3-4 .2V19h-3Z"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 1A11.2 11.2 0 0 0 8.5 22.8c.5.1.7-.2.7-.5v-2.1c-3.3.8-4-1.4-4-1.4-.6-1.4-1.5-1.8-1.5-1.8-1-.8.1-.8.1-.8 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-3-.3-5.9-1.5-5.9-6a5 5 0 0 1 1.4-3.4 4.6 4.6 0 0 1 .1-3.3s1.2-.4 3.7 1.4a12 12 0 0 1 6.4 0c2.5-1.8 3.7-1.4 3.7-1.4.5 1.1.4 2.5.1 3.3a5 5 0 0 1 1.4 3.4c0 4.5-3 5.7-5.9 6 .5.4.8 1.2.8 2.3v3.2c0 .3.2.6.7.5A11.2 11.2 0 0 0 12 1Z"/>
+    </symbol>
+</svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <nav class="wrap" aria-label="Main navigation">
+            <a class="brand" href="#home">
+                <svg aria-hidden="true"><use href="#code"/></svg>Robert Stark
+            </a>
+            <button id="menu" hidden aria-expanded="false" aria-controls="links" aria-label="Menu">
+                <svg aria-hidden="true"><use href="#bars"/></svg>
+            </button>
+            <div id="links">
+                <a href="#home" aria-current="location">Home</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="controls">
+                <button id="theme" hidden aria-label="Dark mode" aria-pressed="false">
+                    <svg aria-hidden="true"><use href="#moon"/></svg>
+                </button>
+                <a href="#contact" class="button">Let's talk <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="hero wrap" aria-labelledby="name">
+            <div class="intro">
+                <p class="greeting">Hello, I'm</p>
+                <h1 id="name">Robert Stark<span>.</span></h1>
+                <p class="role">Python &amp; Django Developer</p>
+                <p class="summary">I build websites and web applications with Python and Django, from database design to responsive interfaces.</p>
+                <div class="actions">
+                    <a class="button" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+                    <a class="button outline" href="#about">About me</a>
+                </div>
+                <div class="socials">
+                    
+                    <a href="https://github.com/Sidhartha-73"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+                    
+                    
+                    <a href="https://www.linkedin.com/in/priyanshu-gautam-307b71284/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+                    
+                    <a href="mailto:userjames27@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
+                </div>
+            </div>
+            <div class="portrait">
+                <img src="static/portfolio/images/profile.jpg"
+                     alt="Portrait of Robert Stark" fetchpriority="high">
+                <svg class="rays" viewBox="0 0 90 90" aria-hidden="true">
+                    <path d="M14 44Q22 18 20 6M34 56Q44 41 69 21M46 75Q67 66 84 68"/>
+                </svg>
+                <a class="seal" href="#skills" aria-label="Scroll to explore">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+                        <text><textPath href="#ring" textLength="269">SCROLL TO EXPLORE • SCROLL TO EXPLORE • </textPath></text>
+                        <use href="#down" x="39" y="39" width="42" height="42"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        
+        <section class="skills" id="skills" aria-labelledby="stack">
+            <div class="wrap">
+                <h2 id="stack">Tech stack</h2>
+                <ul>
+                    
+                    <li>
+                        <svg aria-hidden="true" viewBox="0 0 32 32" stroke="none">
+    
+        <path fill="#3776ab" d="M16 1Q8 1 8 5v4h8v1H5Q1 10 1 16t4 6h2v-3q0-4 5-4h8q4 0 4-4V5q0-4-8-4M12 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3" fill-rule="evenodd"/>
+        <path fill="#ffca30" d="M16 31q8 0 8-4v-4h-8v-1h11q4 0 4-6t-4-6h-2v3q0 4-5 4h-8q-4 0-4 4v6q0 4 8 4m4-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3" fill-rule="evenodd"/>
+    
+</svg>
+
+                        <span>Python<small>Programming &amp; logic</small></span>
+                    </li>
+                    
+                    <li>
+                        <svg aria-hidden="true" viewBox="0 0 32 32" stroke="none">
+    
+        <rect width="32" height="32" rx="6" fill="#0c5136"/>
+        <path fill="white" fill-rule="evenodd" d="M13 5h4v18c-9 2-12-1-12-6s3-7 8-7ZM13 14q-4 0-4 3t4 3ZM20 5h4v4h-4ZM20 11h4v10q0 5-5 7l-3-3q4-1 4-5Z"/>
+    
+</svg>
+
+                        <span>Django<small>Backend development</small></span>
+                    </li>
+                    
+                    <li>
+                        <svg aria-hidden="true" viewBox="0 0 32 32" stroke="none">
+    
+        <path fill="#e34f26" d="M2 1h28l-2.5 26.5L16 31 4.5 27.5Z"/>
+        <path stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="miter" d="M24 8H9l.7 7h12.8l-.7 7-5.8 1.7-5.8-1.7-.3-3"/>
+    
+</svg>
+
+                        <span>HTML5<small>Web structure</small></span>
+                    </li>
+                    
+                    <li>
+                        <svg aria-hidden="true" viewBox="0 0 32 32" stroke="none">
+    
+        <path fill="#206fc5" d="M2 1h28l-2.5 26.5L16 31 4.5 27.5Z"/>
+        <path stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="miter" d="M8 8h15l-1.3 14-5.7 1.7-5.7-1.7-.4-3M10 15h12"/>
+    
+</svg>
+
+                        <span>CSS3<small>Styling &amp; layouts</small></span>
+                    </li>
+                    
+                    <li>
+                        <svg aria-hidden="true" viewBox="0 0 32 32" stroke="none">
+    
+        <rect width="32" height="32" rx="3" fill="#f7d535"/>
+        <text x="6" y="27" font-size="17" font-weight="bold" fill="#222">JS</text>
+    
+</svg>
+
+                        <span>JavaScript<small>Interactive interfaces</small></span>
+                    </li>
+                    
+                    <li>
+                        <svg aria-hidden="true" viewBox="0 0 32 32" stroke="none">
+    
+        <g fill="none" stroke="var(--accent)" stroke-width="2.5">
+            
+            <ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18a11 4 0 0 0 22 0V7M5 16a11 4 0 0 0 22 0"/>
+            
+        </g>
+    
+</svg>
+
+                        <span>SQLite<small>Database management</small></span>
+                    </li>
+                    
+                </ul>
+            </div>
+        </section>
+        
+
+        <section id="projects" class="wrap block">
+            <p class="eyebrow">Selected work</p>
+            <h2>Projects<span>.</span></h2>
+            <div class="projects">
+                
+                <article>
+                    
+                    <div class="cover" aria-hidden="true"><svg><use href="#code"/></svg></div>
+                    
+                    <div class="details">
+                        <h3>Developer portfolio</h3>
+                        <p>A responsive portfolio with a Django dashboard for publishing work, managing contact messages and presenting experience and skills.</p>
+                        <ul class="tags">
+                            <li>Python</li><li>Django</li><li>JavaScript</li>
+                        </ul>
+                        <div class="actions">
+                            
+                            <a href="https://github.com/Sidhartha-73/django-portfolio">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                            
+                        </div>
+                    </div>
+                </article>
+                
+            </div>
+        </section>
+
+        <section id="about" class="wrap block split">
+            <div>
+                <p class="eyebrow">Behind the work</p>
+                <h2>About me<span>.</span></h2>
+            </div>
+            <div class="bio">
+                <p>I enjoy solving practical problems with code. I work across the stack, connecting Django models and views to accessible HTML, CSS and JavaScript. I learn by building projects and improving them step by step.</p>
+                
+                
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="wrap block split">
+                <div>
+                    <p class="eyebrow">Contact</p>
+                    <h2>Let's talk<span>.</span></h2>
+                    <p>Have a project in mind or a question about my work?</p>
+                    <a href="mailto:userjames27@gmail.com">userjames27@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                </div>
+                
+                <form data-compose="userjames27@gmail.com" hidden>
+                
+                    
+                    <div>
+                        <label for="id_name">Name:</label>
+                        <input type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="100" required id="id_name">
+                        
+                    </div>
+                    
+                    <div>
+                        <label for="id_email">Email:</label>
+                        <input type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required id="id_email">
+                        
+                    </div>
+                    
+                    <div>
+                        <label for="id_subject">Subject:</label>
+                        <input type="text" name="subject" placeholder="What is this about?" maxlength="150" required id="id_subject">
+                        
+                    </div>
+                    
+                    <div>
+                        <label for="id_message">Message:</label>
+                        <textarea name="message" cols="40" rows="5" placeholder="Write your message" maxlength="5000" required id="id_message">
+</textarea>
+                        
+                    </div>
+                    
+                    <button class="button">Open email app <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap">
+        <span>© 2027 Robert Stark</span>
+        <a href="#home">Back to top ↑</a>
+    </footer>
+</body>
+</html>
